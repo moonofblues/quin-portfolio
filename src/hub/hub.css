@@ -186,7 +186,7 @@ html:has(.hub) {
   color: var(--h-name);
 }
 .hub-statement {
-  max-width: 24ch;
+  max-width: 32ch;
   margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
   font-family: var(--h-serif);
   font-size: clamp(1.9rem, 4vw, 3rem);
@@ -1270,4 +1270,62 @@ html:has(.hub) {
 }
 .sheet-nobreak {
   white-space: nowrap;
+}
+
+/* Focus labels under the two keywords (hover or keyboard focus). Only opacity
+   and transform move, so the compositor does the work. */
+.hub-door {
+  position: relative;
+  display: inline-block;
+}
+.hub-focus {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(24rem, 80vw);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--h-rule);
+  background: var(--h-bg);
+  color: var(--h-text);
+  font: 400 0.78rem/1.4 var(--h-mono);
+  font-style: normal;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms var(--h-ease),
+    transform 160ms var(--h-ease);
+}
+.hub-door:hover .hub-focus,
+.hub-door:focus-within .hub-focus {
+  opacity: 1;
+  transform: none;
+}
+/* Touch screens: no hover, so show the lists as a quiet line instead. */
+.hub-focus-line {
+  display: none;
+  margin: 1rem 0 0;
+  font: 400 0.78rem/1.6 var(--h-mono);
+  color: var(--h-muted);
+}
+.hub-focus-line span {
+  display: block;
+}
+@media (hover: none) {
+  .hub-focus {
+    display: none;
+  }
+  .hub-focus-line {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-focus {
+    transition: none;
+    transform: none;
+  }
 }

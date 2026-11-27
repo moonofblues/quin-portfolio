@@ -8,6 +8,24 @@ import { pad, pickFrames } from "./frames";
 
 const FRAME_WIDTH = 480;
 
+// What each of the two keywords in the statement stands for. Shown in a small
+// label under the word on hover or keyboard focus (and as a plain line on
+// touch screens, which have no hover).
+const FOCUS = {
+  dev: ["UI/UX design", "web development", "QA testing"],
+  vis: ["video editing", "photography", "graphic design"],
+};
+
+// The label under a keyword. Pure CSS: hidden until its .hub-door is hovered
+// or focused, and it ignores the pointer so it never blocks the frames below.
+function FocusTip({ id, items }) {
+  return (
+    <span className="hub-focus" id={id} role="tooltip">
+      {items.join(" · ")}
+    </span>
+  );
+}
+
 const pathFor = ({ project, side }) =>
   side === "product" ? `/work/${project.slug}` : `/visual/${project.slug}`;
 
@@ -132,19 +150,40 @@ export function SheetHero({ projects, loading, ready = true }) {
             quin ledesma
           </h1>
           <p className="hub-statement">
-            I design and build{" "}
+            I design, build and test{" "}
             {/* The comma stays with its word, never starting the next line. */}
             <span className="sheet-nobreak">
-              <Link className="hub-pick hub-pick--dev" to="/dev">
-                digital products
-              </Link>
+              <span className="hub-door">
+                <Link
+                  className="hub-pick hub-pick--dev"
+                  to="/dev"
+                  aria-describedby="focus-dev"
+                >
+                  websites and apps
+                </Link>
+                <FocusTip id="focus-dev" items={FOCUS.dev} />
+              </span>
               ,
             </span>{" "}
-            and I make{" "}
-            <Link className="hub-pick hub-pick--vis" to="/visual">
-              pictures
-            </Link>
-            .
+            and I tell stories with{" "}
+            <span className="sheet-nobreak">
+              <span className="hub-door">
+                <Link
+                  className="hub-pick hub-pick--vis"
+                  to="/visual"
+                  aria-describedby="focus-vis"
+                >
+                  visuals and film
+                </Link>
+                <FocusTip id="focus-vis" items={FOCUS.vis} />
+              </span>
+              .
+            </span>
+          </p>
+          {/* Phones have no hover, so the same lists show here instead. */}
+          <p className="hub-focus-line">
+            <span>websites and apps: {FOCUS.dev.join(" · ")}</span>
+            <span>visuals and film: {FOCUS.vis.join(" · ")}</span>
           </p>
           <p className="hub-hint">
             A contact sheet of my work. Every frame is a project. The taped,

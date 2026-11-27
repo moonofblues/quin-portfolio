@@ -26,8 +26,12 @@ never enters either portfolio.
 Experiences' layouts. It has its own sections, all inside the hub:
 
 - **Hero:** the name, and one sentence in which the two entry points are the
-  links: "I design and build *digital products*, and I make *pictures*." The
-  first goes to `/dev`, the second to `/visual`.
+  links: "I design, build and test *websites and apps*, and I tell stories with
+  *visuals and film*." The first goes to `/dev`, the second to `/visual`.
+  Hovering (or keyboard-focusing) a link shows a small label of what it covers
+  (UI/UX design, web development, QA testing; video editing, photography,
+  graphic design). Touch screens have no hover, so the same lists show as a
+  plain line under the sentence.
 - **About:** Quin as one person across both disciplines (the existing About
   text, a short bridging paragraph, the portrait, the work history).
 - **Work:** the two portfolios as two plain rows, each named in its own
